@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "allowlisted_models": [
+    {
+      "id": "gpt2",
+      "display_name": "GPT-2 Small",
+      "hf_name": "openai-community/gpt2",
+      "bridge_name": "gpt2",
+      "architecture": "sequential",
+      "n_layers": 12,
+      "n_heads": 12,
+      "d_model": 768,
+      "d_head": 64,
+      "d_mlp": 3072,
+      "parallel_attn_mlp": false
+    },
+    {
+      "id": "pythia-70m-deduped",
+      "display_name": "Pythia-70M-deduped",
+      "hf_name": "EleutherAI/pythia-70m-deduped",
+      "bridge_name": "EleutherAI/pythia-70m-deduped",
+      "architecture": "parallel",
+      "n_layers": 6,
+      "n_heads": 8,
+      "d_model": 512,
+      "d_head": 64,
+      "d_mlp": 2048,
+      "parallel_attn_mlp": true,
+      "pretrained_sae_release": "pythia-70m-deduped-res-sm"
+    },
+    {
+      "id": "pythia-160m-deduped",
+      "display_name": "Pythia-160M-deduped",
+      "hf_name": "EleutherAI/pythia-160m-deduped",
+      "bridge_name": "EleutherAI/pythia-160m-deduped",
+      "architecture": "parallel",
+      "n_layers": 12,
+      "n_heads": 12,
+      "d_model": 768,
+      "d_head": 64,
+      "d_mlp": 3072,
+      "parallel_attn_mlp": true
+    }
+  ],
+  "gate_0": {
+    "min_correct_sign_fraction": 0.9
+  },
+  "verification_bar": {
+    "faithfulness_min": 0.8,
+    "completeness_max": 0.2,
+    "minimality_min_drop": 0.02,
+    "random_baseline_n_samples": 100,
+    "random_baseline_percentile": 95.0,
+    "held_out_tier": "T2",
+    "unscored_tiers": ["T3"]
+  },
+  "evidence_levels": ["observed", "tested", "verified"]
+}

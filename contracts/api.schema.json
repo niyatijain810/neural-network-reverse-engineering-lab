@@ -1,0 +1,432 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Neural Network Reverse Engineering Lab API",
+    "version": "1.0.0",
+    "description": "Frozen REST + SSE API contract for the Neural Network Reverse Engineering Lab."
+  },
+  "paths": {
+    "/models": {
+      "get": {
+        "operationId": "listModels",
+        "summary": "List allow-listed models and their architecture metadata",
+        "responses": {
+          "200": {
+            "description": "Allow-listed models",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ModelSpec" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/behaviours": {
+      "post": {
+        "operationId": "createBehaviour",
+        "summary": "Create and validate a behaviour (rejects unequal token-length pairs)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/BehaviourCreate" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created behaviour",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Behaviour" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error (e.g. unequal token lengths with offending pair)"
+          }
+        }
+      }
+    },
+    "/behaviours/{id}/gate": {
+      "post": {
+        "operationId": "runGateCheck",
+        "summary": "Run Gate 0 on a behaviour",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Gate 0 result",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/GateResult" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runs": {
+      "post": {
+        "operationId": "startRun",
+        "summary": "Start attribution, patching, path patching, or verification run",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RunCreate" }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Run accepted",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RunRecord" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runs/{id}": {
+      "get": {
+        "operationId": "getRun",
+        "summary": "Get run status and results",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Run record",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RunRecord" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runs/{id}/events": {
+      "get": {
+        "operationId": "streamRunEvents",
+        "summary": "Server-sent events stream for live run progress",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "SSE stream",
+            "content": {
+              "text/event-stream": {
+                "schema": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interventions": {
+      "post": {
+        "operationId": "runIntervention",
+        "summary": "Execute one live patch or ablation intervention",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/InterventionRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Intervention result with before, after, and random baseline",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/InterventionResult" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/features/{layer}/{index}": {
+      "get": {
+        "operationId": "getFeatureDetail",
+        "summary": "Inspect a pretrained SAE feature",
+        "parameters": [
+          { "name": "layer", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "index", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Feature details and SAE reconstruction quality"
+          }
+        }
+      }
+    },
+    "/circuits": {
+      "post": {
+        "operationId": "saveCircuit",
+        "summary": "Save a candidate circuit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CircuitCreate" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved circuit",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Circuit" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/circuits/{id}/verify": {
+      "post": {
+        "operationId": "verifyCircuit",
+        "summary": "Run all five verification bar tests on a circuit",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verification report",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/VerificationReport" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/circuits/{id}/report": {
+      "get": {
+        "operationId": "exportCircuitReport",
+        "summary": "Export Markdown report with embedded run manifest",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Markdown report",
+            "content": {
+              "text/markdown": {
+                "schema": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EvidenceLevel": {
+        "type": "string",
+        "enum": ["observed", "tested", "verified"]
+      },
+      "ModelSpec": {
+        "type": "object",
+        "required": ["id", "display_name", "hf_name", "architecture", "n_layers", "n_heads", "d_model", "d_head", "d_mlp", "parallel_attn_mlp"],
+        "properties": {
+          "id": { "type": "string" },
+          "display_name": { "type": "string" },
+          "hf_name": { "type": "string" },
+          "architecture": { "type": "string", "enum": ["sequential", "parallel"] },
+          "n_layers": { "type": "integer" },
+          "n_heads": { "type": "integer" },
+          "d_model": { "type": "integer" },
+          "d_head": { "type": "integer" },
+          "d_mlp": { "type": "integer" },
+          "parallel_attn_mlp": { "type": "boolean" }
+        }
+      },
+      "PromptPair": {
+        "type": "object",
+        "required": ["clean", "corrupted"],
+        "properties": {
+          "id": { "type": "string" },
+          "clean": { "type": "string" },
+          "corrupted": { "type": "string" },
+          "clean_target": { "type": "string" },
+          "corrupted_target": { "type": "string" }
+        }
+      },
+      "BehaviourCreate": {
+        "type": "object",
+        "required": ["name", "model_id", "pairs_by_tier", "clean_target", "corrupted_target", "metric"],
+        "properties": {
+          "name": { "type": "string" },
+          "model_id": { "type": "string" },
+          "pairs_by_tier": {
+            "type": "object",
+            "properties": {
+              "T1": { "type": "array", "items": { "$ref": "#/components/schemas/PromptPair" } },
+              "T2": { "type": "array", "items": { "$ref": "#/components/schemas/PromptPair" } },
+              "T3": { "type": "array", "items": { "$ref": "#/components/schemas/PromptPair" } }
+            }
+          },
+          "clean_target": { "type": "string" },
+          "corrupted_target": { "type": "string" },
+          "metric": { "type": "string", "enum": ["logit_diff"] }
+        }
+      },
+      "Behaviour": {
+        "allOf": [
+          { "$ref": "#/components/schemas/BehaviourCreate" },
+          {
+            "type": "object",
+            "required": ["id", "data_hash", "created_at"],
+            "properties": {
+              "id": { "type": "string" },
+              "data_hash": { "type": "string" },
+              "created_at": { "type": "string", "format": "date-time" }
+            }
+          }
+        ]
+      },
+      "GateResult": {
+        "type": "object",
+        "required": ["run_id", "behaviour_id", "passed", "correct_sign_count", "total_pairs", "correct_sign_fraction", "mean_logit_diff", "per_prompt", "evidence_level"],
+        "properties": {
+          "run_id": { "type": "string" },
+          "behaviour_id": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "correct_sign_count": { "type": "integer" },
+          "total_pairs": { "type": "integer" },
+          "correct_sign_fraction": { "type": "number" },
+          "mean_logit_diff": { "type": "number" },
+          "per_prompt": { "type": "array", "items": { "type": "object" } },
+          "evidence_level": { "$ref": "#/components/schemas/EvidenceLevel" }
+        }
+      },
+      "Component": {
+        "type": "object",
+        "required": ["layer", "kind"],
+        "properties": {
+          "layer": { "type": "integer", "minimum": 0 },
+          "kind": { "type": "string", "enum": ["head", "mlp", "resid_pre", "resid_post", "sae_feature"] },
+          "index": { "type": ["integer", "null"], "minimum": 0 }
+        }
+      },
+      "RunCreate": {
+        "type": "object",
+        "required": ["behaviour_id", "run_type"],
+        "properties": {
+          "behaviour_id": { "type": "string" },
+          "run_type": { "type": "string", "enum": ["attribution", "patching", "path_patching", "verification"] },
+          "seed": { "type": "integer", "default": 42 },
+          "config": { "type": "object" }
+        }
+      },
+      "RunRecord": {
+        "type": "object",
+        "required": ["run_id", "behaviour_id", "run_type", "status", "evidence_level"],
+        "properties": {
+          "run_id": { "type": "string" },
+          "behaviour_id": { "type": "string" },
+          "run_type": { "type": "string" },
+          "status": { "type": "string" },
+          "evidence_level": { "$ref": "#/components/schemas/EvidenceLevel" },
+          "metrics": { "type": "object" },
+          "artifact_path": { "type": ["string", "null"] }
+        }
+      },
+      "InterventionRequest": {
+        "type": "object",
+        "required": ["behaviour_id", "components", "method"],
+        "properties": {
+          "behaviour_id": { "type": "string" },
+          "components": { "type": "array", "items": { "$ref": "#/components/schemas/Component" } },
+          "method": { "type": "string", "enum": ["patch", "resample", "zero"] },
+          "positions": {
+            "oneOf": [
+              { "type": "string", "enum": ["all", "last"] },
+              { "type": "array", "items": { "type": "integer" } }
+            ]
+          },
+          "seed": { "type": "integer", "default": 42 }
+        }
+      },
+      "InterventionResult": {
+        "type": "object",
+        "required": ["run_id", "components", "method", "clean_metric", "corrupted_metric", "intervened_metric", "random_baseline_p95", "per_prompt", "evidence_level"],
+        "properties": {
+          "run_id": { "type": "string" },
+          "components": { "type": "array", "items": { "$ref": "#/components/schemas/Component" } },
+          "method": { "type": "string" },
+          "clean_metric": { "type": "number" },
+          "corrupted_metric": { "type": "number" },
+          "intervened_metric": { "type": "number" },
+          "random_baseline_p95": { "type": ["number", "null"] },
+          "per_prompt": { "type": "array", "items": { "type": "object" } },
+          "evidence_level": { "$ref": "#/components/schemas/EvidenceLevel" }
+        }
+      },
+      "Edge": {
+        "type": "object",
+        "required": ["source", "target"],
+        "properties": {
+          "source": { "$ref": "#/components/schemas/Component" },
+          "target": { "$ref": "#/components/schemas/Component" },
+          "effect": { "type": ["number", "null"] }
+        }
+      },
+      "CircuitCreate": {
+        "type": "object",
+        "required": ["behaviour_id", "name", "components", "edges"],
+        "properties": {
+          "behaviour_id": { "type": "string" },
+          "name": { "type": "string" },
+          "components": { "type": "array", "items": { "$ref": "#/components/schemas/Component" } },
+          "edges": { "type": "array", "items": { "$ref": "#/components/schemas/Edge" } }
+        }
+      },
+      "Circuit": {
+        "allOf": [
+          { "$ref": "#/components/schemas/CircuitCreate" },
+          {
+            "type": "object",
+            "required": ["id", "evidence_level"],
+            "properties": {
+              "id": { "type": "string" },
+              "evidence_level": { "$ref": "#/components/schemas/EvidenceLevel" }
+            }
+          }
+        ]
+      },
+      "VerificationReport": {
+        "type": "object",
+        "required": ["run_id", "circuit_id", "passed", "faithfulness", "completeness", "minimality", "random_baseline", "held_out_t2", "t3_results", "evidence_level"],
+        "properties": {
+          "run_id": { "type": "string" },
+          "circuit_id": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "faithfulness": { "type": "object" },
+          "completeness": { "type": "object" },
+          "minimality": { "type": "object" },
+          "random_baseline": { "type": "object" },
+          "held_out_t2": { "type": "object" },
+          "t3_results": { "type": ["object", "null"] },
+          "evidence_level": { "$ref": "#/components/schemas/EvidenceLevel" }
+        }
+      }
+    }
+  }
+}
