@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Neural Network Reverse Engineering Lab">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F151C"/>
+      <stop offset="55%" stop-color="#131A22"/>
+      <stop offset="100%" stop-color="#1B2430"/>
+    </linearGradient>
+    <radialGradient id="gv" cx="0.82" cy="0.45" r="0.42">
+      <stop offset="0%" stop-color="#B7A1F0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#B7A1F0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gb" cx="0.65" cy="0.78" r="0.32">
+      <stop offset="0%" stop-color="#7FA8F5" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#7FA8F5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B7A1F0"/>
+      <stop offset="60%" stop-color="#7FA8F5"/>
+      <stop offset="100%" stop-color="#7FA8F5" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#2D3B4C" fill-opacity="0.6"/>
+    </pattern>
+    <clipPath id="clip">
+      <rect width="1200" height="300" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="300" fill="url(#bg)"/>
+    <rect width="1200" height="300" fill="url(#dots)"/>
+    <rect width="1200" height="300" fill="url(#gv)"/>
+    <rect width="1200" height="300" fill="url(#gb)"/>
+    <rect width="1200" height="2" fill="url(#rule)"/>
+
+    <!-- Architecture schematic illustration (right) -->
+    <g transform="translate(768, 44)">
+      <!-- Residual / parallel block frame -->
+      <rect x="0" y="0" width="376" height="212" rx="12" fill="#131A22" fill-opacity="0.82" stroke="#2D3B4C" stroke-width="1"/>
+      <text x="20" y="26" fill="#9AA8B8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="1.1">VERIFICATION PIPELINE · SCHEMATIC</text>
+
+      <!-- Stage pills -->
+      <g transform="translate(20, 48)">
+        <rect x="0" y="0" width="96" height="44" rx="7" fill="#1B2430" stroke="#7FA8F5" stroke-width="1.4"/>
+        <text x="48" y="19" text-anchor="middle" fill="#7FA8F5" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="600">GATE 0</text>
+        <text x="48" y="34" text-anchor="middle" fill="#9AA8B8" font-family="'IBM Plex Sans', sans-serif" font-size="10">≥ 90% sign</text>
+
+        <line x1="96" y1="22" x2="120" y2="22" stroke="#4C5D70" stroke-width="1.5"/>
+        <polygon points="120,18 127,22 120,26" fill="#7FA8F5"/>
+
+        <rect x="128" y="0" width="96" height="44" rx="7" fill="#1B2430" stroke="#F0A35E" stroke-width="1.4"/>
+        <text x="176" y="19" text-anchor="middle" fill="#F0A35E" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="600">PATCH</text>
+        <text x="176" y="34" text-anchor="middle" fill="#9AA8B8" font-family="'IBM Plex Sans', sans-serif" font-size="10">act / path / SAE</text>
+
+        <line x1="224" y1="22" x2="248" y2="22" stroke="#4C5D70" stroke-width="1.5"/>
+        <polygon points="248,18 255,22 248,26" fill="#B7A1F0"/>
+
+        <rect x="256" y="0" width="80" height="44" rx="7" fill="#B7A1F0" fill-opacity="0.14" stroke="#B7A1F0" stroke-width="1.5"/>
+        <text x="296" y="19" text-anchor="middle" fill="#B7A1F0" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="600">VERIFY</text>
+        <text x="296" y="34" text-anchor="middle" fill="#CBD5E1" font-family="'IBM Plex Sans', sans-serif" font-size="10">5-test bar</text>
+      </g>
+
+      <!-- Evidence bar tiers -->
+      <g transform="translate(20, 118)">
+        <rect x="0" y="0" width="106" height="32" rx="6" fill="#1B2430" stroke="#2D3B4C" stroke-width="1"/>
+        <circle cx="15" cy="16" r="3.5" fill="#7FA8F5"/>
+        <text x="26" y="20" fill="#CBD5E1" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5">observed</text>
+
+        <rect x="115" y="0" width="106" height="32" rx="6" fill="#1B2430" stroke="#2D3B4C" stroke-width="1"/>
+        <circle cx="130" cy="16" r="3.5" fill="#F0A35E"/>
+        <text x="141" y="20" fill="#CBD5E1" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5">tested</text>
+
+        <rect x="230" y="0" width="106" height="32" rx="6" fill="#B7A1F0" fill-opacity="0.14" stroke="#B7A1F0" stroke-width="1"/>
+        <circle cx="245" cy="16" r="3.5" fill="#B7A1F0"/>
+        <text x="256" y="20" fill="#E6EDF3" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5">verified</text>
+      </g>
+
+      <!-- Models row -->
+      <text x="20" y="182" fill="#6F8094" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10" letter-spacing="0.6">MODELS:  gpt2  ·  pythia-70m-deduped  ·  pythia-160m-deduped</text>
+      <text x="20" y="198" fill="#6F8094" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10" letter-spacing="0.6">ENGINE:  TransformerBridge  ·  FastAPI  ·  React 19</text>
+    </g>
+
+    <!-- Left typography -->
+    <g transform="translate(60, 0)">
+      <rect x="0" y="54" width="214" height="23" rx="11.5" fill="#1B2430" stroke="#2D3B4C" stroke-width="1"/>
+      <circle cx="14" cy="65.5" r="3" fill="#B7A1F0"/>
+      <text x="24" y="69.5" fill="#B7A1F0" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10" letter-spacing="1.1">MECHANISTIC INTERPRETABILITY</text>
+
+      <text x="0" y="122" fill="#E6EDF3" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="38" font-weight="700" letter-spacing="-0.9">Neural Network</text>
+      <text x="0" y="166" fill="#E6EDF3" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="38" font-weight="700" letter-spacing="-0.9">Reverse Engineering Lab</text>
+
+      <rect x="0" y="185" width="110" height="2.5" rx="1.25" fill="url(#rule)"/>
+
+      <text x="0" y="218" fill="#9AA8B8" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16">Local circuit discovery, causal patching, 5-test verification,</text>
+      <text x="0" y="241" fill="#9AA8B8" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16">and pretrained sparse autoencoder inspection.</text>
+    </g>
+
+    <rect x="0.5" y="0.5" width="1199" height="299" rx="13.5" fill="none" stroke="#2D3B4C" stroke-width="1"/>
+  </g>
+</svg>
